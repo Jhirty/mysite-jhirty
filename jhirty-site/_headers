@@ -3,3 +3,6 @@
 
 /script.js
   Cache-Control: public, max-age=86400
+
+/casestudies/*
+  X-Robots-Tag: noindex, nofollow

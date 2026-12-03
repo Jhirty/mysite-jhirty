@@ -1,4 +1,16 @@
 {
+/* ===== Page text: edit wording here ===== */
+const PAGE={
+  heading:"B2B tech marketing showcase",
+  intro:"From brand to demand generation, ABM and operations.",
+  introMore:"Each story shows the challenge, what was delivered and the impact the work generated. Select a figure to go straight to the work behind it.",
+  listHeading:"View the work by project or marketing focus",
+  contactHeading:"Let’s talk",
+  contactText:"Marketing for B2B technology and IT services, based in Surrey, working with teams globally.",
+  contactLinks:[["Email today","mailto:josiehirtenstein@gmail.com"],["+44 (0)7915 062 590",""],["jhirty.com","https://jhirty.com"]],
+  footnote:"Shared in confidence, please do not reproduce or publish."
+};
+
 /* Add live URLs here. Anything left blank shows as plain text, not a link. */
 const LINKS={
   digimeVideo:"https://www.youtube.com/watch?v=ybhSxEYivQo",
@@ -129,6 +141,14 @@ const CASES=[
  media:true}
 ];
 
+{const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ document.querySelector("#intro-h1").textContent=PAGE.heading;
+ document.querySelector("#intro-p").innerHTML=e(PAGE.intro)+"<br>"+e(PAGE.introMore);
+ document.querySelector("#list-h2").textContent=PAGE.listHeading;
+ document.querySelector("#contact-h2").textContent=PAGE.contactHeading;
+ document.querySelector("#contact-p").textContent=PAGE.contactText;
+ document.querySelector("#contact-links").innerHTML=PAGE.contactLinks.map(([t,u])=>u?`<li><a href="${e(u)}">${e(t)}</a></li>`:`<li><span>${e(t)}</span></li>`).join("");}
+ {const f=document.createElement("footer");f.className="band";f.style.cssText="background:#0c0717;color:#A070F6;font-size:13px;padding-block:18px";const w=document.createElement("div");w.className="wrap";w.textContent=PAGE.footnote;f.appendChild(w);document.querySelector("#contact").after(f);}
 const PROOF=[["seidor","£1.6M","Pipeline generated"],["ascertia","500+","MQLs and £1.4M pipeline"],["digime","650M+","Media impressions, 300M+ tier one"],["activeops","75","Senior banking leaders engaged"]];
 
 const $=s=>document.querySelector(s);

@@ -50,7 +50,7 @@ const CASES=[
   {n:"60%",l:"Boost in SAP MDF",d:["Increase in SAP market development funding.","Driven by SAP S/4HANA partner work and new AI partners."]}],
  benefits:[["Accelerated growth","Delivered a scalable UK&I marketing strategy generating pipeline and revenue."],["Strategic alliances","Deepened SAP collaboration and onboarded new AI partners to build joint growth."],["Increased marketing performance by 40%","Lead conversion and pipeline. A clear strategy with integrated multichannel campaigns, ICP segments, data quality and reporting."],["Customer engagement","Collaborated with sales to drive greater revenue opportunities through event marketing."]],
  caps:"GTM Strategy, Demand Generation, Partner Marketing, SAP Ecosystem, Events, Marketing Operations, Sales Enablement, Team Leadership, Revenue Operations",
- work:[{row4:true,k:"Featured work",title:"Unlocking success: Growth strategies for thriving small businesses",meta:"SEIDOR UK&I · Research paper · October 2023",
+ work:[{row4:true,k:"Featured work",title:"Creating a flagship growth guide for ambitious small businesses",meta:"SEIDOR UK&I · Research-led paper · October 2023",
   text:"I wrote and produced this paper from the first brief to the final file. I led the research and sourced the statistics, interviewed customers and SEIDOR team members for the quotes, and briefed the designers on layout and visuals. Sales, customer success and design teams all contributed to one finished asset.",
   role:["Concept, structure and copywriting","Research and statistics","Customer and team interviews for quotes","Design brief and creative direction","Cross-team coordination through to publication"],
   imgs:[["seidor-page-cover-v2","Cover of the SEIDOR growth strategies paper","Cover","1653/2340"],["seidor-page-priorities","Top priorities page with business objectives chart","Research and data","1653/2340"],["seidor-page-supply-chain","Supply chain diversity page","Supply chain diversity","1653/2340"],["seidor-page-customer-voice","Customer quote page from Target Sports","Customer voice","1653/2340"]],
@@ -116,8 +116,8 @@ const CASES=[
   text:"A global hackathon series where developers built apps and services on the digi.me private sharing platform, with key events in Iceland, Helsinki, London Tech Week, Washington DC, Melbourne and Bosnia. Part of the judging panel at London Tech Week 2018. The leadership team also spoke at industry conferences, including Mobile World Congress and MyData Online 2020, where I worked on the Scaling the personal data economy plenary with Mastercard, an example of our work across partners and the wider ecosystem.",
   link:["https://online2020.mydata.org/programme-page/plenary-scaling-the-personal-data-economy/","View the MyData 2020 session"],
   video:["https://www.youtube.com/watch?v=xNTuuOAZ1Uc","MyData Online 2020: Scaling the personal data economy, with digi.me and Mastercard","digime-mydata-title"],
-  vimgs:[["digime-mydata-ranger","Julian Ranger, digi.me founder, hosting the MyData Online 2020 plenary","Julian Ranger, digi.me founder, hosting","1317/741",1],["digime-mydata-werner","Florian Werner of Mastercard presenting at MyData Online 2020","Florian Werner, Mastercard","1315/741",1]],
-  imgs:[["digime-ltw-hackathon-judging","Josie Hirtenstein on the judging panel at the London Tech Week 2018 hackathon","Judging the London Tech Week 2018 hackathon","960/719",1],["digime-mwc-panel","Panel on stage at Mobile World Congress","Shane Green, digi.me CEO, on a panel at Mobile World Congress","567/348",1],["digime-datahack-iceland","Josie Hirtenstein wearing a DataHack Iceland 2017 cap","DataHack Iceland 2017","3/4"],["digime-datahack-team","Event team at DataHack Iceland 2017","On the ground at DataHack Iceland 2017","3/4"]]},
+  vimgs:[["digime-mydata-ranger","Julian Ranger, digi.me founder, hosting the MyData Online 2020 plenary","Julian Ranger, digi.me founder, hosting","1317/741",1],["digime-mydata-werner","Florian Werner, Senior Vice President, Mastercard, presenting at MyData Online 2020","Florian Werner, Senior Vice President, Mastercard","1315/741",1]],
+  imgs:[["digime-ltw-hackathon-judging","Josie Hirtenstein on the judging panel at the London Tech Week 2018 hackathon","Judging the London Tech Week 2018 hackathon","960/285"],["digime-mwc-panel","Panel on stage at Mobile World Congress","Shane Green, digi.me CEO, on a panel at Mobile World Congress","567/348",1],["digime-datahack-iceland","Josie Hirtenstein wearing a DataHack Iceland 2017 cap","DataHack Iceland 2017","3/4"],["digime-datahack-team","Event team at DataHack Iceland 2017","On the ground at DataHack Iceland 2017","3/4"]]},
   {k:"Advertising",title:"#GotData campaign",meta:"Consumer campaign · social ad · poster · illustrated product icons",
   text:"Ads from the #GotData consumer campaign, showing how people can bring travel, photos, fitness and lifestyle data together, securely, privately and on their own terms. The creative was built to extend across further industries and use cases.",
   imgs:[["digime-gotdata-social-ad","Sponsored social ad: Memories become richer when you’ve #GotData","Social ad: travel and photos","625/514",1],["digime-gotdata-poster","Poster: Miles, steps, workouts, rest. You can do more when you’ve #GotData","Poster: health and fitness","405/580",1],["digime-gotdata-icons","Illustrated goggles, trainer and fitness band icons","Illustrated product icons","282/450",1]]},
@@ -136,7 +136,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const byId=id=>CASES.find(c=>c.id===id);
 let filter="All";
 
-$("#proof").innerHTML=PROOF.map(([id,n,l])=>`<a href="${id}/"><span class="fig-n">${n}</span><span class="lab">${l}</span><span class="who">${esc(byId(id).client)} case study</span></a>`).join("");
+$("#proof").innerHTML=PROOF.map(([id,n,l])=>`<a href="${id}/"><span class="fig-n">${n}</span><span class="lab">${l}</span><span class="who">${esc(byId(id).client)}</span></a>`).join("");
 
 const drawFilters=()=>{
   $("#filters").innerHTML='<span class="lbl">Filter by</span>'+["All",...TAGS].map(t=>`<button class="chip" type="button" data-t="${esc(t)}" aria-pressed="${t===filter}">${esc(t)}</button>`).join("");
@@ -163,7 +163,7 @@ const mediaBlock=()=>{
 const workBlock=c=>{
   if(!c.work)return "";
   const th=s=>s.imgs.map(([f,a,cap,ar,full])=>`<figure><button class="thumb" type="button" data-full="img/${f}.jpg" data-cap="${esc(s.title+": "+cap)}" aria-label="Enlarge ${esc(a)}" style="--ar:${ar}"><img src="img/${f}${full?"":"-thumb"}.jpg" alt="${esc(a)}" loading="lazy"></button><figcaption>${esc(cap)}</figcaption></figure>`).join("");
-  return `<div class="band" style="padding-top:0"><div class="wrap"><p class="k">The work</p><h2>Work samples</h2><div class="samples">${c.work.map(s=>`<div class="sample">
+  return `<div class="band" style="padding-top:0"><div class="wrap"><h2>Selected projects</h2><div class="samples">${c.work.map(s=>`<div class="sample">
     <div><p class="k">${esc(s.k)}</p><h3>${esc(s.title)}</h3><div class="meta">${esc(s.meta)}</div><p>${esc(s.text)}</p>
     ${s.role?`<p class="k" style="margin-top:16px">My role</p><ul class="role">${s.role.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}
     ${s.note?`<p class="note">${esc(s.note)}</p>`:""}
